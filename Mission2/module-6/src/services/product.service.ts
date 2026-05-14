@@ -7,3 +7,9 @@ export const readProducts = () => {
     // console.log(products)
     return JSON.parse(products)
 }
+
+export const insertProducts = (payload: any) => {
+    // writeFileSync only accepts a string or Buffer, not a plain object/array.
+    // JSON.stringify turns the in-memory data into JSON text on disk so readProducts() can JSON.parse it back.
+    fs.writeFileSync(filePath, JSON.stringify(payload))
+}

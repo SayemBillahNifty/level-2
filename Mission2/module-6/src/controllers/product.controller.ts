@@ -1,5 +1,5 @@
 import { IncomingMessage, ServerResponse } from 'http'
-import { readProducts } from '../services/product.service';
+import { insertProducts, readProducts } from '../services/product.service';
 import { IProduct } from '../types/product.type'
 import { parseBody } from '../utility/parseBody';
 
@@ -21,7 +21,16 @@ export const productController = async (req: IncomingMessage, res: ServerRespons
         res.end(JSON.stringify({ message: "Product retrived successfully", data: { product } }))
     } else if (method === "POST" && url === "/products") {
         const body = await parseBody(req)
+        const products = readProducts()
+        const newProduct = {
+            id: Date.now(),
+            ...body
+        }
+        products.push(newProduct)
+        insertProducts(products)
+        console.log(products)
+
         res.writeHead(200, { "content-type": "application/json" })
-        res.end(JSON.stringify({ message: "Products created successfully" }))
+        res.end(JSON.stringify({ message: "Products created successfully", data: newProduct }))
     }
 }
