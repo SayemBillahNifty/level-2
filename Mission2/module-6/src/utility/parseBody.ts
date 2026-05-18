@@ -7,6 +7,7 @@ export const parseBody = (req: IncomingMessage): Promise<any> => {
         })
         req.on('end', () => {
             try {
+                // Request body is a raw string; JSON.parse turns that JSON text into a JS object for the handler.
                 resolve(JSON.parse(body))
             } catch (error) {
                 reject(error)

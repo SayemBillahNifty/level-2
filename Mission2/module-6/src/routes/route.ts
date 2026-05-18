@@ -2,6 +2,7 @@ import { IncomingMessage, ServerResponse } from 'http'
 import { productController } from '../controllers/product.controller';
 
 export const routeHandler = (req: IncomingMessage, res: ServerResponse) => {
+    // res.end() only accepts string/Buffer; JSON.stringify serializes JSON response bodies.
     const url = req.url;
     const method = req.method
     if (url === "/" && method === "GET") {
